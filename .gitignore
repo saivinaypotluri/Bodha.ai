@@ -1,0 +1,17 @@
+.env
+.env.local
+*.pem
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+uploads/
+node_modules/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+.DS_Store
