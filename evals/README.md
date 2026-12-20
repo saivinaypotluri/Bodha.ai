@@ -5,7 +5,8 @@ Lightweight, **offline-first** checks verifying Bodha.ai's retrieval, fallback, 
 ## Run
 From the repository root (with your backend venv active):
 ```bash
-python evals/run_evals.py
+python evals/run_evals.py        # offline checks (no API keys required)
+python evals/deepeval_rag.py     # DeepEval RAG metrics (requires .[observability] & OPENAI_API_KEY)
 ```
 
 ## What It Tests

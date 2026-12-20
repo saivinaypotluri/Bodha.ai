@@ -72,8 +72,9 @@ Bodha.ai Offline Evaluation Summary
 [PASS] isolation::ask_router_rbac                 require_topic_access enforced in ask router
 [PASS] isolation::retrieval_topic_scope           topic_id scoped in hybrid_retrieve
 [PASS] isolation::deps_topic_access               TopicUserAccess & require_admin defined
+[PASS] observability::langfuse_fail_open          graceful no-op when Langfuse keys are unset
 ========================================================================
-Total: 13/13 passed
+Total: 14/14 passed
 ```
 
 ---
@@ -136,6 +137,7 @@ Copy [`.env.example`](.env.example) → `.env` (optional root) and [`backend/.en
 | `CORS_ORIGINS`, `FRONTEND_URL`, `API_PUBLIC_URL` | Local dev: `http://localhost:5173`, `http://localhost:8000` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Required for Google OAuth sign-in |
 | `GEMINI_API_KEY`, `HUGGINGFACE_API_TOKEN` | Optional — empty triggers deterministic embeddings / offline LLM fallback |
+| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` | Optional — enables **Langfuse** tracing (`bodha-rag-ask` retrieval & generation spans) |
 
 ### 3. Generate RS256 JWT Keys (repo root)
 ```bash
@@ -176,10 +178,11 @@ http://localhost:8000/api/v1/auth/google/callback
 ```
 *(First signed-in user is bootstrapped as **Admin**.)*
 
-### Verify & Test
+### Verify, Evaluate & Observe
 ```bash
 cd backend && pytest
-python ../evals/run_evals.py
+python ../evals/run_evals.py          # offline invariant checks (14/14, no keys needed)
+python ../evals/deepeval_rag.py       # optional DeepEval Faithfulness/Relevancy/Precision (needs OPENAI_API_KEY)
 cd ../frontend && npm run test && npm run build
 ```
 

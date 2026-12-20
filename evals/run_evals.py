@@ -123,6 +123,29 @@ def eval_static_isolation(results: list[tuple[str, str, str]]) -> None:
             record(results, f"isolation::{label}", ok, "TopicUserAccess & require_admin defined")
 
 
+def eval_observability_fail_open(results: list[tuple[str, str, str]]) -> None:
+    from app.core.observability import trace_rag_ask
+
+    emitted = trace_rag_ask(
+        topic_id="00000000-0000-0000-0000-000000000000",
+        topic_name="eval-topic",
+        question="What is RAG?",
+        retrieved_count=2,
+        retrieval_ms=12.5,
+        generation_ms=45.0,
+        citations=["notes.pdf"],
+        out_of_scope=False,
+        fallback=True,
+        answer_length=42,
+    )
+    record(
+        results,
+        "observability::langfuse_fail_open",
+        emitted is False,
+        "graceful no-op when Langfuse keys are unset",
+    )
+
+
 def main() -> int:
     data = json.loads(TEST_CASES_PATH.read_text(encoding="utf-8"))
     results: list[tuple[str, str, str]] = []
@@ -132,6 +155,7 @@ def main() -> int:
     eval_embedding_fallback(data["embedding_cases"], results)
     eval_chunking(data["chunking_cases"], results)
     eval_static_isolation(results)
+    eval_observability_fail_open(results)
 
     print("\nBodha.ai Offline Evaluation Summary")
     print("=" * 72)

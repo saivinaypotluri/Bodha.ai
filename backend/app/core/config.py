@@ -27,6 +27,9 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
     huggingface_api_token: str = Field(default="", alias="HUGGINGFACE_API_TOKEN")
+    langfuse_public_key: str = Field(default="", alias="LANGFUSE_PUBLIC_KEY")
+    langfuse_secret_key: str = Field(default="", alias="LANGFUSE_SECRET_KEY")
+    langfuse_host: str = Field(default="https://cloud.langfuse.com", alias="LANGFUSE_HOST")
 
     cors_origins: str = Field(..., alias="CORS_ORIGINS")
     upload_base_dir: str = Field(..., alias="UPLOAD_BASE_DIR")
